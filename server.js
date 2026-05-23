@@ -12,28 +12,13 @@ const devMockRoutes = require('./routes/devMock');
 
 const app = express();
 
-const rawOrigins = process.env.CORS_ORIGINS || '';
-const allowedOrigins = rawOrigins
-  ? rawOrigins.split(',').map((origin) => origin.trim()).filter(Boolean)
-  : ['http://localhost:3000', 'http://localhost:5000'];
-
-const corsOptions = {
-  origin: (origin, callback) => {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error('Not allowed by CORS'));
-  },
-};
-
-const corsOptions = {
-  origin: "*",
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  credentials: true
-};
-
 // Middlewares
 app.use(express.json());
 app.use(morgan('dev'));
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST", "PUT", "DELETE"]
+}));
 
 // API routes will be mounted after DB connection (real or mock)
 
