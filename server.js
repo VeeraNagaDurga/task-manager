@@ -25,7 +25,11 @@ const corsOptions = {
   },
 };
 
-app.use(cors(corsOptions));
+const corsOptions = {
+  origin: "*",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+};
 
 // Middlewares
 app.use(express.json());
