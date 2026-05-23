@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build-config"
+  publish = "public"
+
+[build.environment]
+  API_BASE = "https://your-backend.onrender.com/api"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

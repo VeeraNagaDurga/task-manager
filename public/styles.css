@@ -1,0 +1,23 @@
+/* Simple responsive styles */
+:root{--max:900px;--accent:#2b6cb0}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial;background:#f7fafc;color:#1a202c;margin:0}
+.container{max-width:var(--max);margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.2rem}
+button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+button[disabled]{opacity:.6}
+.hidden{display:none}
+main{margin-top:20px}
+.auth-form{background:#fff;padding:16px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);max-width:420px}
+.auth-form input{display:block;width:100%;padding:10px;margin:8px 0;border:1px solid #e2e8f0;border-radius:6px}
+#new-task-form{display:flex;gap:8px;margin-bottom:12px}
+#new-task-form input{flex:1;padding:10px;border-radius:6px;border:1px solid #e2e8f0}
+#tasks{list-style:none;padding:0;margin:0}
+.task{background:#fff;padding:12px;margin-bottom:8px;border-radius:8px;display:flex;align-items:center;justify-content:space-between}
+.task .left{display:flex;align-items:center;gap:12px}
+.task .title.completed{text-decoration:line-through;color:#718096}
+.task .actions button{margin-left:6px;background:#e2e8f0;color:#1a202c}
+footer{margin-top:28px;text-align:center;color:#718096}
+
+@media(max-width:600px){header{flex-direction:column;gap:12px}#new-task-form{flex-direction:column}}
