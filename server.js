@@ -25,15 +25,10 @@ const corsOptions = {
   },
 };
 
-const corsOptions = {
-  origin: "*",
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  credentials: true
-};
-
 // Middlewares
 app.use(express.json());
 app.use(morgan('dev'));
+app.use(cors(corsOptions));
 
 // API routes will be mounted after DB connection (real or mock)
 
