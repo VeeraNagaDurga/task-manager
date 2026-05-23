@@ -17,23 +17,34 @@ const allowedOrigins = rawOrigins
   ? rawOrigins.split(',').map((origin) => origin.trim()).filter(Boolean)
   : ['http://localhost:3000', 'http://localhost:5000'];
 
-const corsOptions = {
-  origin: (origin, callback) => {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error('Not allowed by CORS'));
-  },
-};
 
-const corsOptions = {
-  origin: "*",
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  credentials: true
-};
+let corsOptions;
+// If a wildcard origin is explicitly provided, allow any origin (no credentials)
+if (allowedOrigins.length === 1 && allowedOrigins[0] === '*') {
+  corsOptions = {
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+  };
+} else {
+  corsOptions = {
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true); // allow server-to-server or same-origin requests
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      callback(new Error('Not allowed by CORS'));
+    },
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    credentials: true
+  };
+}
+ 
 
 // Middlewares
 app.use(express.json());
 app.use(morgan('dev'));
+// Enable CORS using the configured options
+app.use(cors(corsOptions));
+// Handle preflight requests for all routes
+app.options('*', cors(corsOptions));
 
 // API routes will be mounted after DB connection (real or mock)
 
